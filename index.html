@@ -37,9 +37,9 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln)}th{color
 <script>
 const SB_URL='https://suofgokhjckbdllumqhk.supabase.co',SB_KEY='sb_publishable_odeFlVQ5Qovfxj_8vCyglg_7vNdnKvh';
 const sb=supabase.createClient(SB_URL,SB_KEY);
-const F=[['po','1. PO reporte','Orden, artículo, UDM, cantidad primaria, marca'],['erp','2. ERP (Kardex)','Documento, artículo, cantidad'],['wms','3. WMS (IBS)','Nro OC, código alterno, cantidad recibida']];
+const F=[['po','1. PO reporte','Orden, artículo, UDM, cantidad primaria, proveedor'],['erp','2. ERP (Kardex)','Documento, artículo, cantidad'],['wms','3. WMS (IBS)','Nro OC, código alterno, cantidad recibida']];
 const FL=['oc','item','qty','desc','udm','lab','est'];
-const PAT={oc:[/^(numero oc|nro oc|documento|oc|orden de compra)$/,/numero oc|nro oc/],item:[/^articulo$/,/^cod alternat$/,/^(codigo|sku|item)$/,/articulo|codigo/],qty:[/cantidad.*prim/,/^cantidad recibida de detalle/,/^cantidad$/,/^cant/],desc:[/^descrip/],udm:[/^udm prim/,/^uom prim/,/udm|uom|unidad/],lab:[/^laborat/,/^marca$/,/^proveedor$/],est:[/^estado oc$/,/^estado de lpn$/]};
+const PAT={oc:[/^(numero oc|nro oc|documento|oc|orden de compra)$/,/numero oc|nro oc/],item:[/^articulo$/,/^cod alternat$/,/^(codigo|sku|item)$/,/articulo|codigo/],qty:[/cantidad.*prim/,/^cantidad recibida de detalle/,/^cantidad$/,/^cant/],desc:[/^descrip/],udm:[/^udm prim/,/^uom prim/,/udm|uom|unidad/],lab:[/^proveedor$/,/^laborat/,/^marca$/],est:[/^estado oc$/,/^estado de lpn$/]};
 const ABR={frasco:'FCO',unidad:'UND',tubo:'TBO',caja:'CJA',sobre:'SOB',blister:'BLS'},abr=v=>{const s=String(v||'').trim();return ABR[s.toLowerCase()]||s};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -73,16 +73,20 @@ if(ya.length)MSG.push(['w',`${ya.length} OC de ${name} ya estaban consolidadas: 
 function stt(x){const d=x.erp-x.wms;if(x.po>0&&x.erp===x.po&&x.wms===x.po)return['ok','Cuadra'];if(!x.erp&&!x.wms)return['proc','Sin ingreso'];if(d>0)return['dif',`ERP tiene ${d} más que WMS`];if(d<0)return['dif',`WMS tiene ${-d} más que ERP`];if(!x.po)return['dif','Artículo no está en el PO'];if(x.erp>x.po)return['dif',`Ingresado ${x.erp-x.po} de más vs PO`];return['proc',`Parcial: faltan ${x.po-x.erp}`]}
 function build(){const S={};DB.set.forEach(r=>S[r.oc+'|'+r.item]=r);const O={};const gi=(oc,it)=>{const o=O[oc]||(O[oc]={oc,lab:'',it:{}});return o.it[it]||(o.it[it]={oc,item:it,desc:'',udm:'',po:0,erp:0,wms:0})};
 DB.po.forEach(r=>{const x=gi(r.oc,r.item);x.po=+r.qty;x.desc=r.descr||'';x.udm=r.udm||'';if(r.lab)O[r.oc].lab=r.lab});DB.erp.forEach(r=>gi(r.oc,r.item).erp=+r.qty);DB.wms.forEach(r=>gi(r.oc,r.item).wms=+r.qty);
-return Object.values(O).map(o=>{o.lab=o.lab||'Sin laboratorio (OC no está en PO)';o.items=Object.values(o.it).map(x=>{[x.st,x.msg]=stt(x);x.lab=o.lab;x.s=S[x.oc+'|'+x.item];return x});o.pend=o.items.filter(x=>!x.s);o.done=o.items.filter(x=>x.s);o.st=o.pend.some(x=>x.st==='dif')?'dif':'proc';o.sin=!o.done.length&&o.pend.every(x=>!x.erp&&!x.wms);return o})}
+return Object.values(O).map(o=>{o.lab=o.lab||'Sin proveedor (OC no está en PO)';o.items=Object.values(o.it).map(x=>{[x.st,x.msg]=stt(x);x.lab=o.lab;x.s=S[x.oc+'|'+x.item];return x});o.pend=o.items.filter(x=>!x.s);o.done=o.items.filter(x=>x.s);o.st=o.pend.some(x=>x.st==='dif')?'dif':'proc';o.sin=!o.done.length&&o.pend.every(x=>!x.erp&&!x.wms);return o})}
 const snap=(x,status,e={})=>({oc:x.oc,item:x.item,status,lab:x.lab,descr:x.desc,udm:x.udm,po_qty:x.po,erp_qty:x.erp,wms_qty:x.wms,settled_by:USER,...e});
 async function save(row){const{error}=await sb.from('settled').upsert(row,{onConflict:'oc,item',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);return false}DB.set.push({...row,settled_at:new Date().toISOString()});return true}
-async function refresh(){try{const[po,erp,wms,set]=await Promise.all([all('po_lines',['oc','item']),all('erp_agg',['oc','item']),all('wms_agg',['oc','item']),all('settled',['oc','item'])]);DB={po,erp,wms,set}}catch(e){MSG.push(['e','Error al leer Supabase: '+e.message])}
-let L=build();const nw=L.flatMap(o=>o.pend.filter(x=>x.st==='ok'));NEWC=0;for(const x of nw)if(await save(snap(x,'cuadra',{ajuste:0})))NEWC++;if(nw.length)L=build();
-CONS=new Set(L.filter(o=>o.items.length&&!o.pend.length).map(o=>o.oc));LAST=L;render()}
+let BUSY=false,AGAIN=false,SAVING='';
+async function refresh(){if(BUSY){AGAIN=true;return}BUSY=true;try{
+try{const[po,erp,wms,set]=await Promise.all([all('po_lines',['oc','item']),all('erp_agg',['oc','item']),all('wms_agg',['oc','item']),all('settled',['oc','item'])]);DB={po,erp,wms,set}}catch(e){MSG.push(['e','Error al leer Supabase: '+e.message])}
+let L=build();LAST=L;render();
+const nw=L.flatMap(o=>o.pend.filter(x=>x.st==='ok'));NEWC=0;
+if(nw.length){const rows=nw.map(x=>snap(x,'cuadra',{ajuste:0}));for(let i=0;i<rows.length;i+=500){SAVING=`Pasando al historial las líneas que cuadran: ${NEWC} de ${rows.length}…`;render();const c=rows.slice(i,i+500),{error}=await sb.from('settled').upsert(c,{onConflict:'oc,item',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);break}const t=new Date().toISOString();c.forEach(r=>DB.set.push({...r,settled_at:t}));NEWC+=c.length}SAVING='';L=build()}
+CONS=new Set(L.filter(o=>o.items.length&&!o.pend.length).map(o=>o.oc));LAST=L;render()}finally{BUSY=false;SAVING='';if(AGAIN){AGAIN=false;refresh()}}}
 /* ---- pantalla ---- */
 const P={ok:['p-ok','Cuadra'],dif:['p-dif','Con diferencias'],proc:['p-proc','En proceso']};
-function render(){const L=LAST;stBoxes();let al=MSG.splice(0);if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
-const ch=DB.set.filter(s=>s.status==='cuadra').map(s=>{const o=L.find(o=>o.oc===s.oc),x=o&&o.items.find(i=>i.item===s.item);return x&&(x.po!==+s.po_qty||x.erp!==+s.erp_qty||x.wms!==+s.wms_qty)?`${s.oc} / ${s.item}`:null}).filter(Boolean);
+function render(){const L=LAST;stBoxes();let al=MSG.splice(0);if(SAVING)al.push(['w',SAVING]);else if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
+const ix={};L.forEach(o=>o.items.forEach(i=>ix[i.oc+'|'+i.item]=i));const ch=DB.set.filter(s=>s.status==='cuadra').map(s=>{const x=ix[s.oc+'|'+s.item];return x&&(x.po!==+s.po_qty||x.erp!==+s.erp_qty||x.wms!==+s.wms_qty)?`${s.oc} / ${s.item}`:null}).filter(Boolean);
 if(ch.length)al.push(['e',`${ch.length} líneas ya consolidadas cambiaron después de cerrarse: ${ch.slice(0,5).join(', ')}${ch.length>5?'…':''}`]);
 const act0=L.filter(o=>o.pend.length),act=SHOWSIN?act0:act0.filter(o=>!o.sin),nd=act.filter(o=>o.st==='dif').length;if(nd)al.push(['e',`${nd} OC con diferencias de cantidad entre PO, ERP y WMS.`]);
 $('al').innerHTML=al.map(([c,t])=>`<div class="al ${c}" role="status">${esc(t)}</div>`).join('');
