@@ -35,7 +35,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln)}th{color
 <input id="q" type="search" placeholder="Buscar OC, artículo o descripción" aria-label="Buscar"><div class="kp" id="kp"></div></div>
 <div id="out"></div></main>
 <script>
-const SB_URL='https://suofgokhjckbdllumqhk.supabase.co',SB_KEY='sb_publishable_odeFlVQ5Qovfxj_8vCyglg_7vNdnKvh';
+const SB_URL='https://TU-PROYECTO.supabase.co',SB_KEY='TU_ANON_KEY';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const F=[['po','1. PO reporte','Orden, artículo, UDM, cantidad primaria, marca'],['erp','2. ERP (Kardex)','Documento, artículo, cantidad'],['wms','3. WMS (IBS)','Nro OC, código alterno, cantidad recibida']];
 const FL=['oc','item','qty','desc','udm','lab','est'];
@@ -47,6 +47,8 @@ const key=v=>String(v).trim().replace(/^="(.*)"$/,'$1').trim().toUpperCase().rep
 const num=v=>{if(typeof v==='number')return v;const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isNaN(n)?0:n};
 const hs=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
 const fd=d=>new Date(d).toLocaleDateString('es-BO');
+const STAT={};function setSt(k,t){const e=$('st_'+k);if(e)e.innerHTML=`<div style="color:var(--wa)">${esc(t)}</div>`}
+function stBoxes(){const c={po:`${DB.po.length} líneas · ${new Set(DB.po.map(r=>r.oc)).size} OC guardadas`,erp:`${DB.erp.length} OC-artículo guardados`,wms:`${DB.wms.length} OC-artículo guardados`};for(const k in c){const e=$('st_'+k);if(!e)continue;const s=STAT[k];e.innerHTML=`<div>${c[k]}</div>${s?`<div style="color:var(--${s[0]==='o'?'ok':'er'});font-weight:600">${esc(s[1])}</div>`:''}`}}
 let USER='',DB={po:[],erp:[],wms:[],set:[]},MSG=[],NEWC=0,CONS=new Set(),view='act',onlyDif=false,SHOWSIN=false,FORM=null,OPEN=null,LAST=[];
 function guess(h){const hs=h.map(norm),m={};FL.forEach(f=>{m[f]=-1;for(const p of PAT[f]){const i=hs.findIndex(x=>p.test(x));if(i>=0){m[f]=i;break}}});return m}
 async function all(t,o){let r=[],f=0;for(;;){const{data,error}=await sb.from(t).select('*').order(o[0]).order(o[1]).range(f,f+999);if(error)throw error;r.push(...data);if(data.length<1000)break;f+=1000}return r}
@@ -55,10 +57,10 @@ $('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInW
 $('lo').onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return;USER=session.user.email;$('login').hidden=true;$('app').hidden=false;drawUp();await refresh()}
 /* ---- carga de archivos ---- */
-function drawUp(){$('up').innerHTML=F.map(([k,t,d])=>`<div class="box"><h3>${t}</h3><small>${d}</small><input type="file" multiple accept=".xlsx,.xls,.csv" data-k="${k}" aria-label="${t}"></div>`).join('')}
-$('up').addEventListener('change',async e=>{const t=e.target,k=t.dataset.k;if(t.type!=='file')return;for(const f of t.files){try{let wb;if(/\.csv$/i.test(f.name)){const tx=await f.text();const l=tx.slice(0,tx.indexOf('\n'));wb=XLSX.read(tx,{type:'string',FS:l.split(';').length>l.split(',').length?';':',',raw:true})}else wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
-const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});let hi=a.findIndex(r=>r.filter(x=>x!=='').length>=3);if(hi<0)hi=0;await ingest(k,f.name,a[hi].map(String),a.slice(hi+1).filter(r=>r.some(x=>x!=='')))}catch(err){MSG.push(['e',`${f.name}: ${err.message}`])}}t.value='';await refresh()});
-async function ingest(k,name,h,rows){const m=guess(h),miss=['oc','item','qty'].filter(f=>m[f]<0);if(miss.length){MSG.push(['e',`${name}: no encontré la columna de ${miss.join(', ')}. No se cargó.`]);return}
+function drawUp(){$('up').innerHTML=F.map(([k,t,d])=>`<div class="box"><h3>${t}</h3><small>${d}</small><input type="file" multiple accept=".xlsx,.xls,.csv" data-k="${k}" aria-label="${t}"><div class="st" id="st_${k}"></div></div>`).join('')}
+$('up').addEventListener('change',async e=>{const t=e.target,k=t.dataset.k;if(t.type!=='file')return;for(const f of t.files){try{setSt(k,`Leyendo y subiendo ${f.name}… no cierres la página`);let wb;if(/\.csv$/i.test(f.name)){const tx=await f.text();const l=tx.slice(0,tx.indexOf('\n'));wb=XLSX.read(tx,{type:'string',FS:l.split(';').length>l.split(',').length?';':',',raw:true})}else wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});let hi=a.findIndex(r=>r.filter(x=>x!=='').length>=3);if(hi<0)hi=0;await ingest(k,f.name,a[hi].map(String),a.slice(hi+1).filter(r=>r.some(x=>x!=='')));STAT[k]=['o',`✔ Carga exitosa: ${f.name}`]}catch(err){STAT[k]=['e',`✖ ${f.name}: ${err.message}`];MSG.push(['e',`${f.name}: ${err.message}`])}}t.value='';await refresh()});
+async function ingest(k,name,h,rows){const m=guess(h),miss=['oc','item','qty'].filter(f=>m[f]<0);if(miss.length)throw new Error(`no encontré la columna de ${miss.join(', ')}`);
 const seen={};let rec=rows.map(r=>{const b=hs(r.join('|')),n=seen[b]=(seen[b]||0)+1;return{row_key:b+'#'+n,oc:key(r[m.oc]),item:key(r[m.item]),qty:num(r[m.qty]),descr:m.desc>=0?String(r[m.desc]):'',udm:m.udm>=0?abr(r[m.udm]):'',lab:m.lab>=0?String(r[m.lab]).trim():'',canc:m.est>=0&&/cancel/i.test(String(r[m.est]))}}).filter(r=>r.oc&&r.item);
 const ocs=[...new Set(rec.map(r=>r.oc))],ya=ocs.filter(o=>CONS.has(o));rec=rec.filter(r=>!r.canc);
 if(k==='po'){for(let i=0;i<ocs.length;i+=100){const{error}=await sb.from('po_lines').delete().in('oc',ocs.slice(i,i+100));if(error)throw error}
@@ -79,7 +81,7 @@ let L=build();const nw=L.flatMap(o=>o.pend.filter(x=>x.st==='ok'));NEWC=0;for(co
 CONS=new Set(L.filter(o=>o.items.length&&!o.pend.length).map(o=>o.oc));LAST=L;render()}
 /* ---- pantalla ---- */
 const P={ok:['p-ok','Cuadra'],dif:['p-dif','Con diferencias'],proc:['p-proc','En proceso']};
-function render(){const L=LAST;let al=MSG.splice(0);if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
+function render(){const L=LAST;stBoxes();let al=MSG.splice(0);if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
 const ch=DB.set.filter(s=>s.status==='cuadra').map(s=>{const o=L.find(o=>o.oc===s.oc),x=o&&o.items.find(i=>i.item===s.item);return x&&(x.po!==+s.po_qty||x.erp!==+s.erp_qty||x.wms!==+s.wms_qty)?`${s.oc} / ${s.item}`:null}).filter(Boolean);
 if(ch.length)al.push(['e',`${ch.length} líneas ya consolidadas cambiaron después de cerrarse: ${ch.slice(0,5).join(', ')}${ch.length>5?'…':''}`]);
 const act0=L.filter(o=>o.pend.length),act=SHOWSIN?act0:act0.filter(o=>!o.sin),nd=act.filter(o=>o.st==='dif').length;if(nd)al.push(['e',`${nd} OC con diferencias de cantidad entre PO, ERP y WMS.`]);
