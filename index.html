@@ -4,40 +4,49 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#f5f6f3;--sf:#fff;--ink:#1c2a2e;--mu:#5d6b6f;--ln:#d9ddd8;--ok:#0f6b63;--okb:#dcefeb;--wa:#8a5a00;--wab:#fbefd2;--er:#a8261d;--erb:#f9dedb}
-@media(prefers-color-scheme:dark){:root{--bg:#141b1d;--sf:#1d2729;--ink:#e6ecea;--mu:#9aabaf;--ln:#33423f;--ok:#5fc4b8;--okb:#17332f;--wa:#e8b657;--wab:#3a2f14;--er:#ff8a80;--erb:#3d1c19}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}h1{font-size:22px;margin:0 0 4px}p.s{color:var(--mu);margin:0 0 16px}
-.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px}.box h3{margin:0 0 4px;font-size:15px}.box small{color:var(--mu)}
-.box input[type=file]{width:100%;margin:6px 0;font-size:13px}.st{font-size:13px;color:var(--ok)}
-.al{border-radius:6px;padding:9px 12px;font-size:14px;margin-top:8px}.w{background:var(--wab);color:var(--wa)}.e{background:var(--erb);color:var(--er)}.o{background:var(--okb);color:var(--ok)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}.kp{margin-left:auto;color:var(--mu);font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
-.tab,.btn,input,select{font:inherit;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:7px 11px;border-radius:6px}
-.tab,.btn{cursor:pointer}.tab.on{background:var(--ink);color:var(--bg)}.btn.dif{border-color:var(--er);color:var(--er)}.btn.dif.on{background:var(--er);color:var(--sf)}.btn.p{background:var(--ok);color:var(--sf);border-color:var(--ok)}
-details.lab{background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:10px}
-details.lab>summary{padding:11px 14px;cursor:pointer;display:flex;gap:10px;font-weight:600}.c{margin-left:auto;font-weight:400;font-size:13px;color:var(--mu)}
-.oc{border-top:1px solid var(--ln)}.oc>summary{padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
-.pill{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}.p-ok{background:var(--okb);color:var(--ok)}.p-dif{background:var(--erb);color:var(--er)}.p-proc{background:var(--wab);color:var(--wa)}
-.tw{overflow-x:auto;padding:0 14px 12px}table{border-collapse:collapse;width:100%;font-size:13px;min-width:680px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:500}.n{text-align:right}
-.fr td{background:var(--bg)}.fr input,.fr select{padding:5px 8px;margin:2px 6px 2px 0;width:auto}
-.emp{padding:28px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:8px}
-#login{max-width:360px}#login input{display:block;width:100%;margin:8px 0}
+:root{--navy:#1b2454;--teal:#14b8a6;--ink:#1c2340;--mu:#6b7493;--ln:#e4e8f1;--ok:#0e8f82;--okb:#d9f3ee;--wa:#9a6200;--wab:#fdf0d2;--er:#c0392b;--erb:#fbe3df;--gy:#eceff6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,#e3e8f3,#c3ccdf)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 60px}.mono{font-family:ui-monospace,Consolas,monospace}.mu{color:var(--mu)}
+.top{background:linear-gradient(135deg,#19224f,#2b3a79);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#fff;box-shadow:0 8px 24px #1b245433}
+.logo{width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center}.brand b{font-size:17px}.brand small{display:block;color:#7fe0d4;letter-spacing:2px;font-size:10px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto}.nv{font:inherit;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:999px;padding:8px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.nv.on{border-color:#2dd4bf;box-shadow:inset 0 0 0 1px #2dd4bf}.nv i{font-style:normal;background:#ffffff2e;border-radius:99px;padding:0 7px;font-size:12px}
+.usr{text-align:right;font-size:12px}.usr b{display:block;font-size:14px}.usr small{color:#7fe0d4;letter-spacing:1.5px;font-size:10px}.usr button{margin-left:8px;border-radius:99px;border:0;padding:4px 12px;cursor:pointer;font:inherit}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 16px #1b245414;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;justify-content:flex-end}.chip{background:#fff;border-radius:99px;padding:5px 14px 5px 6px;display:flex;gap:8px;align-items:center;font-weight:500;box-shadow:0 2px 8px #1b245414}
+.chip s{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;text-decoration:none;font-size:12px}.chip.no s{background:var(--gy);color:var(--mu)}.chip.bad s{background:var(--er)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{background:#fff;border:0;border-radius:16px;padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 4px 16px #1b245414;position:relative;overflow:hidden}
+.stat small{display:block;letter-spacing:1.2px;font-size:11px;color:var(--mu);font-weight:600}.stat b{font-size:30px;line-height:1.2}.stat:after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:var(--c,var(--teal))}
+.stat.on{outline:3px solid #2b3a79;outline-offset:-3px}.stat.dk{background:linear-gradient(135deg,#19224f,#2f3f85);color:#fff}.stat.dk small{color:#9fb0e8}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.tb input,.tb select,.fr input,.fr select{font:inherit;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;background:#fff;color:var(--ink)}.tb input{flex:1;min-width:220px}
+.btn{font:inherit;border:1px solid var(--ln);background:#fff;color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer}.btn.p{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.t{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.s{padding:3px 10px;font-size:12px}
+.sec{margin:18px 4px 8px;font-size:11px;letter-spacing:1.6px;color:#4b5679;font-weight:700}.sec span{float:right;letter-spacing:0;font-weight:400}
+.oc{background:#fff;border-radius:14px;box-shadow:0 3px 12px #1b245412;margin-bottom:8px;overflow:hidden}
+.oh{display:flex;gap:12px;align-items:center;padding:12px 16px;cursor:pointer;flex-wrap:wrap}.oh:hover{background:#f6f8fc}
+.prog{width:110px;height:8px;border-radius:9px;background:var(--gy);overflow:hidden}.prog i{display:block;height:100%;background:var(--teal)}.oh .r{margin-left:auto;font-size:12px;color:var(--mu)}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}.p-ok{background:var(--okb);color:var(--ok)}.p-dif{background:var(--erb);color:var(--er)}.p-proc,.p-par{background:var(--wab);color:var(--wa)}.p-sin{background:var(--gy);color:var(--mu)}
+.tw{overflow-x:auto;padding:0 8px 12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th{background:var(--navy);color:#fff;font-size:11px;letter-spacing:.8px;text-align:left;padding:9px 10px;white-space:nowrap}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:9px 10px;border-bottom:1px solid var(--ln)}.n{text-align:right}.fr td{background:#f3f6fc}.fr input{margin:3px 6px 3px 0;padding:6px 10px}
+.al{border-radius:12px;padding:10px 14px;margin-top:10px}.w{background:var(--wab);color:var(--wa)}.e{background:var(--erb);color:var(--er)}.o{background:var(--okb);color:var(--ok)}
+.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.dz{display:block;border:2px dashed #b7c1dc;border-radius:14px;padding:18px;text-align:center;cursor:pointer;margin:10px 0;color:var(--mu)}.dz:hover{border-color:var(--teal);background:#f3fbfa}
+.emp{padding:34px;text-align:center;color:var(--mu)}#login{max-width:380px;margin:12vh auto}#login input{display:block;width:100%;margin:8px 0;font:inherit;padding:10px 12px;border:1px solid var(--ln);border-radius:10px}
 </style></head><body>
-<main id="login"><h1>Conciliación de OC</h1><p class="s">Ingresa con tu usuario.</p>
-<form id="lf"><input id="em" type="email" required placeholder="Correo" autocomplete="username"><input id="pw" type="password" required placeholder="Contraseña" autocomplete="current-password"><button class="btn p">Ingresar</button></form><div id="lm"></div></main>
-<main id="app" hidden>
-<h1>Conciliación de órdenes de compra</h1><p class="s">Cada archivo que subes se suma a lo ya guardado y los repetidos no se duplican. <button class="btn" id="lo" style="padding:2px 8px;font-size:12px">Salir</button></p>
-<div class="up" id="up"></div><div id="al"></div>
-<div class="bar"><button class="tab on" data-v="act">Activas</button><button class="tab" data-v="his">Historial</button>
-<button class="btn dif" id="bd">Ver solo diferencias</button><button class="btn" id="bs">Mostrar OC sin ingreso</button>
-<input id="q" type="search" placeholder="Buscar OC, artículo o descripción" aria-label="Buscar"><div class="kp" id="kp"></div></div>
-<div id="out"></div></main>
+<div id="login"><div class="card"><h2 style="margin-top:0">Conciliación de OC</h2><p class="mu">Ingresa con tu usuario.</p>
+<form id="lf"><input id="em" type="email" required placeholder="Correo" autocomplete="username"><input id="pw" type="password" required placeholder="Contraseña" autocomplete="current-password"><button class="btn p" style="width:100%;padding:10px">Ingresar</button></form><div id="lm"></div></div></div>
+<div class="wrap" id="app" hidden>
+<div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b2454" stroke-width="2.4" stroke-linecap="round"><path d="M4 18V6l8 12V6l8 12"/></svg></div>
+<div class="brand"><b>Conciliación · PO / ERP / WMS</b><small>FARMACORP · RECEPCIÓN</small></div>
+<div class="nav"><button class="nv" data-a="view" data-v="load">⬆ Cargar archivos</button><button class="nv" data-a="view" data-v="oc">🛒 Órdenes de compra <i id="nb">0</i></button><button class="nv" data-a="view" data-v="his">🕘 Historial</button></div>
+<div class="usr"><b id="un"></b><small>OPERADOR</small><button id="lo">Salir</button></div></div>
+<div class="chips" id="chips"></div><div id="al"></div>
+<div class="tb" id="tb"><input id="q" type="search" placeholder="Buscar OC, artículo o descripción" aria-label="Buscar"><select id="prov" aria-label="Proveedor"></select></div>
+<div id="main"></div></div>
 <script>
 const SB_URL='https://suofgokhjckbdllumqhk.supabase.co',SB_KEY='sb_publishable_odeFlVQ5Qovfxj_8vCyglg_7vNdnKvh';
 const sb=supabase.createClient(SB_URL,SB_KEY);
-const F=[['po','1. PO reporte','Orden, artículo, UDM, cantidad primaria, proveedor'],['erp','2. ERP (Kardex)','Documento, artículo, cantidad'],['wms','3. WMS (IBS)','Nro OC, código alterno, cantidad recibida']];
+const F=[['po','1. PO (OC)','Número OC, artículo, UDM, cantidad primaria, proveedor'],['erp','2. ERP (Kardex)','Documento, artículo, cantidad'],['wms','3. WMS (IBS)','Nro OC, código alterno, cantidad recibida']];
 const FL=['oc','item','qty','desc','udm','lab','est'];
 const PAT={oc:[/^(numero oc|nro oc|documento|oc|orden de compra)$/,/numero oc|nro oc/],item:[/^articulo$/,/^cod alternat$/,/^(codigo|sku|item)$/,/articulo|codigo/],qty:[/cantidad.*prim/,/^cantidad recibida de detalle/,/^cantidad$/,/^cant/],desc:[/^descrip/],udm:[/^udm prim/,/^uom prim/,/udm|uom|unidad/],lab:[/^proveedor$/,/^laborat/,/^marca$/],est:[/^estado oc$/,/^estado de lpn$/]};
 const ABR={frasco:'FCO',unidad:'UND',tubo:'TBO',caja:'CJA',sobre:'SOB',blister:'BLS'},abr=v=>{const s=String(v||'').trim();return ABR[s.toLowerCase()]||s};
@@ -47,20 +56,16 @@ const key=v=>String(v).trim().replace(/^="(.*)"$/,'$1').trim().toUpperCase().rep
 const num=v=>{if(typeof v==='number')return v;const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isNaN(n)?0:n};
 const hs=s=>{let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
 const fd=d=>new Date(d).toLocaleDateString('es-BO');
-const res=s=>{const n=s.nota?` · ${esc(s.nota)}`:'';if(s.status==='cuadra')return'<span class="pill p-ok">Cuadró</span>';if(s.status==='facturado')return`<span class="pill p-ok">Facturado ${s.fact_qty} de ${s.po_qty}${s.ingreso_no?`, factura ${esc(s.ingreso_no)}`:''}${n}</span>`;if(s.status==='cerrada')return`<span class="pill p-proc">Cerrada sin ingreso${n}</span>`;return`<span class="pill p-ok" title="Antes: ERP ${s.erp_qty}, WMS ${s.wms_qty}">Saneado: ${s.ajuste>0?'+':''}${s.ajuste} en ${esc(s.side)}, ingreso ${esc(s.ingreso_no)}${n}</span>`};
-const STAT={};function setSt(k,t){const e=$('st_'+k);if(e)e.innerHTML=`<div style="color:var(--wa)">${esc(t)}</div>`}
-function stBoxes(){const c={po:`${DB.po.length} líneas · ${new Set(DB.po.map(r=>r.oc)).size} OC guardadas`,erp:`${DB.erp.length} OC-artículo guardados`,wms:`${DB.wms.length} OC-artículo guardados`};for(const k in c){const e=$('st_'+k);if(!e)continue;const s=STAT[k];e.innerHTML=`<div>${c[k]}</div>${s?`<div style="color:var(--${s[0]==='o'?'ok':'er'});font-weight:600">${esc(s[1])}</div>`:''}`}}
-let USER='',DB={po:[],erp:[],wms:[],set:[]},MSG=[],NEWC=0,CONS=new Set(),view='act',onlyDif=false,SHOWSIN=false,FORM=null,CLOSE=null,OPEN=null,LAST=[];
+let USER='',DB={po:[],erp:[],wms:[],set:[]},MSG=[],NEWC=0,CONS=new Set(),view='oc',FILT='act',Q='',PROV='',OPEN=new Set(),FORM=null,CLOSE=null,LAST=[],TR={},STAT={},BUSYM={},BUSY=false,AGAIN=false,SAVING='',FIRST=true;
 function guess(h){const hs=h.map(norm),m={};FL.forEach(f=>{m[f]=-1;for(const p of PAT[f]){const i=hs.findIndex(x=>p.test(x));if(i>=0){m[f]=i;break}}});return m}
 async function all(t,o){let r=[],f=0;for(;;){const{data,error}=await sb.from(t).select('*').order(o[0]).order(o[1]).range(f,f+999);if(error)throw error;r.push(...data);if(data.length<1000)break;f+=1000}return r}
 /* ---- acceso ---- */
 $('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)$('lm').innerHTML='<div class="al e">'+esc(error.message)+'</div>';else boot()};
 $('lo').onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return;USER=session.user.email;$('login').hidden=true;$('app').hidden=false;drawUp();await refresh()}
+async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return;USER=session.user.email;$('login').hidden=true;$('app').hidden=false;$('un').textContent=USER.split('@')[0];await refresh()}
 /* ---- carga de archivos ---- */
-function drawUp(){$('up').innerHTML=F.map(([k,t,d])=>`<div class="box"><h3>${t}</h3><small>${d}</small><input type="file" multiple accept=".xlsx,.xls,.csv" data-k="${k}" aria-label="${t}"><div class="st" id="st_${k}"></div></div>`).join('')}
-$('up').addEventListener('change',async e=>{const t=e.target,k=t.dataset.k;if(t.type!=='file')return;for(const f of t.files){try{setSt(k,`Leyendo y subiendo ${f.name}… no cierres la página`);let wb;if(/\.csv$/i.test(f.name)){const tx=await f.text();const l=tx.slice(0,tx.indexOf('\n'));wb=XLSX.read(tx,{type:'string',FS:l.split(';').length>l.split(',').length?';':',',raw:true})}else wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
-const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});let hi=a.findIndex(r=>r.filter(x=>x!=='').length>=3);if(hi<0)hi=0;await ingest(k,f.name,a[hi].map(String),a.slice(hi+1).filter(r=>r.some(x=>x!=='')));STAT[k]=['o',`✔ Carga exitosa: ${f.name}`]}catch(err){STAT[k]=['e',`✖ ${f.name}: ${err.message}`];MSG.push(['e',`${f.name}: ${err.message}`])}}t.value='';await refresh()});
+async function handleFiles(k,files){for(const f of files){try{BUSYM[k]=`Leyendo y subiendo ${f.name}… no cierres la página`;render();let wb;if(/\.csv$/i.test(f.name)){const tx=await f.text();const l=tx.slice(0,tx.indexOf('\n'));wb=XLSX.read(tx,{type:'string',FS:l.split(';').length>l.split(',').length?';':',',raw:true})}else wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+const a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});let hi=a.findIndex(r=>r.filter(x=>x!=='').length>=3);if(hi<0)hi=0;await ingest(k,f.name,a[hi].map(String),a.slice(hi+1).filter(r=>r.some(x=>x!=='')));STAT[k]=['o',`✔ Carga exitosa: ${f.name}`]}catch(err){STAT[k]=['e',`✖ ${f.name}: ${err.message}`];MSG.push(['e',`${f.name}: ${err.message}`])}BUSYM[k]=''}await refresh()}
 async function ingest(k,name,h,rows){const m=guess(h),miss=['oc','item','qty'].filter(f=>m[f]<0);if(miss.length)throw new Error(`no encontré la columna de ${miss.join(', ')}`);
 const seen={};let rec=rows.map(r=>{const b=hs(r.join('|')),n=seen[b]=(seen[b]||0)+1;return{row_key:b+'#'+n,oc:key(r[m.oc]),item:key(r[m.item]),qty:num(r[m.qty]),descr:m.desc>=0?String(r[m.desc]):'',udm:m.udm>=0?abr(r[m.udm]):'',lab:m.lab>=0?String(r[m.lab]).trim():'',canc:m.est>=0&&/cancel/i.test(String(r[m.est]))}}).filter(r=>r.oc&&r.item);
 const ocs=[...new Set(rec.map(r=>r.oc))],ya=ocs.filter(o=>CONS.has(o));rec=rec.filter(r=>!r.canc);
@@ -72,56 +77,76 @@ MSG.push([add?'o':'w',`${name}: ${add} filas nuevas${rec.length-add?`, ${rec.len
 if(ya.length)MSG.push(['w',`${ya.length} OC de ${name} ya estaban consolidadas: ${ya.slice(0,6).join(', ')}${ya.length>6?'…':''}`])}
 /* ---- cálculo ---- */
 function stt(x){const d=x.erp-x.wms;if(x.po>0&&x.erp===x.po&&x.wms===x.po)return['ok','Cuadra'];if(!x.erp&&!x.wms)return['proc','Sin ingreso'];if(d>0)return['dif',`ERP tiene ${d} más que WMS`];if(d<0)return['dif',`WMS tiene ${-d} más que ERP`];if(!x.po)return['dif','Artículo no está en el PO'];if(x.erp>x.po)return['dif',`Ingresado ${x.erp-x.po} de más vs PO`];return['proc',`Parcial: faltan ${x.po-x.erp}`]}
-function build(){const S={};DB.set.forEach(r=>S[r.oc+'|'+r.item]=r);const O={};const gi=(oc,it)=>{const o=O[oc]||(O[oc]={oc,lab:'',it:{}});return o.it[it]||(o.it[it]={oc,item:it,desc:'',udm:'',po:0,erp:0,wms:0})};
-DB.po.forEach(r=>{const x=gi(r.oc,r.item);x.po=+r.qty;x.desc=r.descr||'';x.udm=r.udm||'';if(r.lab)O[r.oc].lab=r.lab});DB.erp.forEach(r=>gi(r.oc,r.item).erp=+r.qty);DB.wms.forEach(r=>gi(r.oc,r.item).wms=+r.qty);
-return Object.values(O).map(o=>{o.lab=o.lab||'Sin proveedor (OC no está en PO)';o.items=Object.values(o.it).map(x=>{[x.st,x.msg]=stt(x);x.lab=o.lab;x.s=S[x.oc+'|'+x.item];return x});o.pend=o.items.filter(x=>!x.s);o.done=o.items.filter(x=>x.s);o.st=o.pend.some(x=>x.st==='dif')?'dif':'proc';o.sin=!o.done.length&&o.pend.every(x=>!x.erp&&!x.wms);return o})}
-const snap=(x,status,e={})=>({oc:x.oc,item:x.item,status,lab:x.lab,descr:x.desc,udm:x.udm,po_qty:x.po,erp_qty:x.erp,wms_qty:x.wms,settled_by:USER,...e});
-async function save(row){const{error}=await sb.from('settled').upsert(row,{onConflict:'oc,item',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);return false}DB.set.push({...row,settled_at:new Date().toISOString()});return true}
-let BUSY=false,AGAIN=false,SAVING='';
+function build(){const S={},C={},N={};TR={};DB.set.forEach(r=>{const k=r.oc+'|'+r.item;TR[k]=(TR[k]||0)+1;N[r.oc]=(N[r.oc]||0)+1;if(r.full===false)C[k]=(C[k]||0)+(+r.qty||0);else(S[k]=S[k]||[]).push(r)});
+const O={};const gi=(oc,it)=>{const o=O[oc]||(O[oc]={oc,lab:'',it:{}});return o.it[it]||(o.it[it]={oc,item:it,desc:'',udm:'',rpo:0,rerp:0,rwms:0})};
+DB.po.forEach(r=>{const x=gi(r.oc,r.item);x.rpo=+r.qty;x.desc=r.descr||'';x.udm=r.udm||'';if(r.lab)O[r.oc].lab=r.lab});DB.erp.forEach(r=>gi(r.oc,r.item).rerp=+r.qty);DB.wms.forEach(r=>gi(r.oc,r.item).rwms=+r.qty);
+return Object.values(O).map(o=>{o.lab=o.lab||'Sin proveedor (OC no está en PO)';o.items=Object.values(o.it).map(x=>{const k=x.oc+'|'+x.item;x.cov=C[k]||0;x.po=x.rpo-x.cov;x.erp=x.rerp-x.cov;x.wms=x.rwms-x.cov;[x.st,x.msg]=stt(x);x.par=x.st==='proc'&&(x.erp>0||x.wms>0)&&x.erp===x.wms;x.lab=o.lab;x.done=!!S[k];return x});
+o.pend=o.items.filter(x=>!x.done);o.done=o.items.filter(x=>x.done);o.st=o.pend.some(x=>x.st==='dif')?'dif':'proc';o.par=o.pend.some(x=>x.par);o.sin=!N[o.oc]&&o.pend.every(x=>!x.erp&&!x.wms);
+o.tot=o.items.reduce((n,x)=>n+x.rpo,0);o.rec=o.items.reduce((n,x)=>n+(x.done?x.rpo:Math.min(x.rerp,x.rwms,x.rpo)),0);return o})}
+const snap=(x,status,e={})=>({oc:x.oc,item:x.item,tramo:(TR[x.oc+'|'+x.item]||0)+1,status,lab:x.lab,descr:x.desc,udm:x.udm,po_qty:x.po,erp_qty:x.erp,wms_qty:x.wms,qty:x.po,full:true,settled_by:USER,...e});
+async function save(row){const{error}=await sb.from('settled').upsert(row,{onConflict:'oc,item,tramo',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);return false}return true}
 async function refresh(){if(BUSY){AGAIN=true;return}BUSY=true;try{
 try{const[po,erp,wms,set]=await Promise.all([all('po_lines',['oc','item']),all('erp_agg',['oc','item']),all('wms_agg',['oc','item']),all('settled',['oc','item'])]);DB={po,erp,wms,set}}catch(e){MSG.push(['e','Error al leer Supabase: '+e.message])}
-let L=build();LAST=L;render();
-const nw=L.flatMap(o=>o.pend.filter(x=>x.st==='ok'));NEWC=0;
-if(nw.length){const rows=nw.map(x=>snap(x,'cuadra',{ajuste:0}));for(let i=0;i<rows.length;i+=500){SAVING=`Pasando al historial las líneas que cuadran: ${NEWC} de ${rows.length}…`;render();const c=rows.slice(i,i+500),{error}=await sb.from('settled').upsert(c,{onConflict:'oc,item',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);break}const t=new Date().toISOString();c.forEach(r=>DB.set.push({...r,settled_at:t}));NEWC+=c.length}SAVING='';L=build()}
+if(FIRST){FIRST=false;if(!DB.po.length)view='load'}
+let L=build();LAST=L;render();const nw=L.flatMap(o=>o.pend.filter(x=>x.st==='ok'));NEWC=0;
+if(nw.length){const rows=nw.map(x=>snap(x,'cuadra',{ajuste:0}));for(let i=0;i<rows.length;i+=500){SAVING=`Pasando al historial las líneas que cuadran: ${NEWC} de ${rows.length}…`;render();const c=rows.slice(i,i+500),{error}=await sb.from('settled').upsert(c,{onConflict:'oc,item,tramo',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);break}const t=new Date().toISOString();c.forEach(r=>DB.set.push({...r,settled_at:t}));NEWC+=c.length}SAVING='';L=build()}
 CONS=new Set(L.filter(o=>o.items.length&&!o.pend.length).map(o=>o.oc));LAST=L;render()}finally{BUSY=false;SAVING='';if(AGAIN){AGAIN=false;refresh()}}}
-/* ---- pantalla ---- */
-const P={ok:['p-ok','Cuadra'],dif:['p-dif','Con diferencias'],proc:['p-proc','En proceso']};
-function render(){const L=LAST;stBoxes();let al=MSG.splice(0);if(SAVING)al.push(['w',SAVING]);else if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
+/* ---- pantallas ---- */
+const cat=o=>o.sin?'sin':o.st==='dif'?'dif':o.par?'par':'act',PL={dif:['dif','Con diferencias'],par:['par','Parcial'],sin:['sin','Sin ingreso'],act:['proc','En proceso']};
+const res=s=>{const n=s.nota?` · ${esc(s.nota)}`:'';if(s.status==='cuadra')return'<span class="pill p-ok">Cuadró</span>';
+if(s.status==='facturado'){const sd=+s.po_qty-+s.fact_qty;return`<span class="pill p-ok">Facturado ${s.fact_qty} de ${s.po_qty}${s.ingreso_no?`, factura ${esc(s.ingreso_no)}`:''} · ${s.full===false?`saldo ${sd} sigue pendiente`:`saldo ${sd} cerrado`}${n}</span>`}
+if(s.status==='cerrada')return`<span class="pill p-sin">Cerrada sin ingreso${n}</span>`;return`<span class="pill p-ok" title="Antes: ERP ${s.erp_qty}, WMS ${s.wms_qty}">Saneado: ${s.ajuste>0?'+':''}${s.ajuste} en ${esc(s.side)}, ingreso ${esc(s.ingreso_no)}${n}</span>`};
+function render(){const L=LAST;let al=MSG.splice(0);if(SAVING)al.push(['w',SAVING]);else if(NEWC)al.push(['o',`${NEWC} líneas cuadraron y pasaron al historial.`]);
 const ix={};L.forEach(o=>o.items.forEach(i=>ix[i.oc+'|'+i.item]=i));const ch=DB.set.filter(s=>s.status==='cuadra').map(s=>{const x=ix[s.oc+'|'+s.item];return x&&(x.po!==+s.po_qty||x.erp!==+s.erp_qty||x.wms!==+s.wms_qty)?`${s.oc} / ${s.item}`:null}).filter(Boolean);
 if(ch.length)al.push(['e',`${ch.length} líneas ya consolidadas cambiaron después de cerrarse: ${ch.slice(0,5).join(', ')}${ch.length>5?'…':''}`]);
-const act0=L.filter(o=>o.pend.length),act=SHOWSIN?act0:act0.filter(o=>!o.sin),nd=act.filter(o=>o.st==='dif').length;if(nd)al.push(['e',`${nd} OC con diferencias de cantidad entre PO, ERP y WMS.`]);
+const act0=L.filter(o=>o.pend.length),nd=act0.filter(o=>cat(o)==='dif').length;
 $('al').innerHTML=al.map(([c,t])=>`<div class="al ${c}" role="status">${esc(t)}</div>`).join('');
-$('kp').innerHTML=`<span>Activas: ${act.length}</span><span>Con diferencias: ${nd}</span><span>Sin ingreso ocultas: ${act0.length-act.length}</span><span>Líneas en historial: ${DB.set.length}</span>`;
-$('bd').style.display=$('bs').style.display=view==='act'?'':'none';$('bd').classList.toggle('on',onlyDif);$('bs').textContent=SHOWSIN?'Ocultar OC sin ingreso':'Mostrar OC sin ingreso';
-$('out').innerHTML=view==='his'?hist(L):active(act)}
-function active(act){const q=norm($('q').value);let sh=onlyDif?act.filter(o=>o.st==='dif'):act;if(q)sh=sh.filter(o=>norm(o.oc).includes(q)||o.pend.some(x=>norm(x.item+' '+x.desc).includes(q)));
-if(!sh.length)return`<div class="emp">${DB.po.length||DB.erp.length?'No hay OC para mostrar con este filtro.':'Sube los Excel para empezar.'}</div>`;
+const has=DB.po.length>0;$('chips').innerHTML=[['PO cargado',has],['ERP cargado',DB.erp.length>0],['WMS cargado',DB.wms.length>0],['Sin diferencias',has&&!nd,nd]].map(([t,ok,bad])=>`<div class="chip ${ok?'':bad?'bad':'no'}"><s>${ok?'✓':bad?'!':'·'}</s>${t}${bad?` (${bad})`:''}</div>`).join('');
+document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.v===view));$('nb').textContent=act0.filter(o=>!o.sin).length;
+$('tb').style.display=view==='load'?'none':'';const labs=[...new Set(L.map(o=>o.lab))].sort();$('prov').innerHTML='<option value="">Todos los proveedores</option>'+labs.map(l=>`<option ${l===PROV?'selected':''}>${esc(l)}</option>`).join('');
+$('main').innerHTML=view==='load'?loadView():view==='his'?hist(L):ocView(L,act0)}
+function loadView(){return`<div class="ups" style="margin-top:14px">${F.map(([k,t,d])=>{const c={po:`${DB.po.length} líneas · ${new Set(DB.po.map(r=>r.oc)).size} OC guardadas`,erp:`${DB.erp.length} OC-artículo guardados`,wms:`${DB.wms.length} OC-artículo guardados`}[k],s=STAT[k];
+return`<div class="card"><b>${t}</b><div class="mu" style="font-size:12px">${d}</div><label class="dz" data-k="${k}"><input type="file" multiple hidden accept=".xlsx,.xls,.csv" data-k="${k}"><div style="font-size:26px">⬆</div>Arrastra los archivos aquí o haz clic para elegirlos</label><div>${c}</div>${BUSYM[k]?`<div style="color:var(--wa);font-weight:600">${esc(BUSYM[k])}</div>`:s?`<div style="color:var(--${s[0]==='o'?'ok':'er'});font-weight:600">${esc(s[1])}</div>`:''}</div>`}).join('')}</div><p class="mu" style="margin:14px 4px">Cada archivo se suma a lo ya guardado y los repetidos no se duplican. Un PO nuevo reemplaza solo las OC que trae.</p>`}
+function ocView(L,act0){const cn=c=>act0.filter(o=>cat(o)===c).length,sin=cn('sin'),dif=cn('dif'),par=cn('par'),mov=act0.length-sin;
+const st=(f,l,n,c,dk)=>`<button class="stat ${dk?'dk':''} ${FILT===f?'on':''}" style="--c:${c}" data-a="filt" data-f="${f}"><small>${l}</small><b>${n}</b></button>`;
+let h=`<div class="stats">${st('act','OC ACTIVAS',mov,'#22d3ee',1)}${st('dif','CON DIFERENCIAS',dif,'#e74c3c')}${st('par','PARCIALES',par,'#f0a30a')}${st('sin','SIN INGRESO',sin,'#9aa5c4')}<button class="stat" style="--c:#14b8a6" data-a="view" data-v="his"><small>LÍNEAS EN HISTORIAL</small><b>${DB.set.length}</b></button></div>`;
+const q=norm(Q);let sh=act0.filter(o=>FILT==='act'?!o.sin:cat(o)===FILT);if(PROV)sh=sh.filter(o=>o.lab===PROV);if(q)sh=sh.filter(o=>norm(o.oc).includes(q)||o.pend.some(x=>norm(x.item+' '+x.desc).includes(q)));
+if(!sh.length)return h+`<div class="card emp">${DB.po.length?'No hay OC con este filtro.':'Sube el PO para empezar (pestaña Cargar archivos).'}</div>`;
 const G={};sh.forEach(o=>(G[o.lab]=G[o.lab]||[]).push(o));
-return Object.keys(G).sort().map(l=>{const a=G[l].sort((x,y)=>(y.st==='dif')-(x.st==='dif')),d=a.filter(o=>o.st==='dif').length;return`<details class="lab" ${d||onlyDif?'open':''}><summary>${esc(l)}<span class="c">${a.length} OC${d?` · ${d} con diferencias`:''}</span></summary>${a.map(o=>`<details class="oc" ${OPEN===o.oc?'open':''}><summary>${esc(o.oc)}<span class="pill ${P[o.st][0]}">${P[o.st][1]}</span>${o.done.length?`<span class="c">${o.done.length} de ${o.items.length} líneas ya en historial</span>`:''}</summary><div class="tw"><table><tr><th>Artículo</th><th>Descripción</th><th>UDM</th><th class="n">PO</th><th class="n">ERP</th><th class="n">WMS</th><th>Estado</th><th></th></tr>${o.pend.map(x=>row(x)).join('')}</table>${closeBar(o)}</div></details>`).join('')}</details>`}).join('')}
-function row(x){const f=FORM&&FORM.oc===x.oc&&FORM.item===x.item,par=x.st==='proc'&&(x.erp>0||x.wms>0)&&x.erp===x.wms,at=`data-oc="${esc(x.oc)}" data-item="${esc(x.item)}"`;let btn='';
-if(!f){if(x.st==='dif')btn=`<button class="btn" data-a="fix" ${at}>Corregir</button>`;else if(par)btn=`<button class="btn" data-a="fact" ${at}>Ajustar a facturado</button>`}
-let r=`<tr><td>${esc(x.item)}</td><td>${esc(x.desc)}</td><td>${esc(x.udm)}</td><td class="n">${x.po}</td><td class="n">${x.erp}</td><td class="n">${x.wms}</td><td><span class="pill p-${x.st}">${esc(x.msg)}</span></td><td>${btn}</td></tr>`;
-if(f&&FORM.kind==='fact')r+=`<tr class="fr"><td colspan="8"><b>${esc(x.item)}: pedido ${x.po}, ingresado ${x.erp}</b><br><input id="f_q" type="number" step="any" value="${x.erp}" style="width:90px" title="Cantidad facturada"><input id="f_ing" placeholder="N° de factura (opcional)"><input id="f_nota" placeholder="Nota (opcional)"><button class="btn p" data-a="savef" ${at}>Guardar como facturado</button><button class="btn" data-a="cancel">Cancelar</button></td></tr>`;
-else if(f){const d=x.erp-x.wms,side=d>0?'WMS':d<0?'ERP':'Ambos',aj=d?Math.abs(d):-(x.erp-x.po);r+=`<tr class="fr"><td colspan="8"><b>Corregir ${esc(x.item)}</b><br><input id="f_ing" placeholder="Número de ingreso" required><select id="f_side">${['ERP','WMS','Ambos'].map(s=>`<option ${s===side?'selected':''}>${s}</option>`).join('')}</select><input id="f_aj" type="number" step="any" value="${aj}" style="width:90px" title="Unidades corregidas (negativo = se restó)"><input id="f_nota" placeholder="Nota (opcional)"><button class="btn p" data-a="save" ${at}>Guardar y sanear</button><button class="btn" data-a="cancel">Cancelar</button></td></tr>`}
-return r}
-function closeBar(o){const n=o.pend.filter(x=>!x.erp&&!x.wms).length;if(!n)return'';if(CLOSE===o.oc)return`<div style="padding-top:8px"><b>Cerrar ${esc(o.oc)}</b>: ${n} líneas sin ingreso pasarán al historial como cerradas.<br><input id="c_nota" placeholder="Motivo (opcional)" style="width:260px;margin:4px 6px 0 0"><button class="btn p" data-a="closeok" data-oc="${esc(o.oc)}">Confirmar cierre</button> <button class="btn" data-a="cancel">Cancelar</button></div>`;return`<div style="padding-top:8px"><button class="btn" data-a="close" data-oc="${esc(o.oc)}">Cerrar OC (${n} sin ingreso)</button></div>`}
-function hist(L){const q=norm($('q').value);const sn=DB.set.filter(s=>s.status==='saneado').sort((a,b)=>b.settled_at.localeCompare(a.settled_at)),by={};sn.forEach(s=>{const b=by[fd(s.settled_at)]||(by[fd(s.settled_at)]={n:0,u:0});b.n++;b.u+=Math.abs(+s.ajuste)});
-const tot=Object.values(by).reduce((a,b)=>a+b.u,0),cnt=t=>DB.set.filter(r=>r.status===t),fa=cnt('facturado'),ce=cnt('cerrada'),sm=(a,f)=>a.reduce((n,r)=>n+f(r),0);
-let h=`<div class="box" style="margin-bottom:12px"><b>Resumen de correcciones</b><br>Cuadraron solas: ${cnt('cuadra').length} · Saneadas con corrección: ${sn.length} (${tot} unidades corregidas) · Ajustadas a facturado: ${fa.length} (${sm(fa,r=>+r.po_qty-+r.fact_qty)} unidades no entregadas) · Cerradas sin ingreso: ${ce.length} (${sm(ce,r=>+r.po_qty)} unidades)${sn.length?`<div class="tw" style="padding:8px 0 0"><table style="min-width:0"><tr><th>Fecha</th><th class="n">Líneas</th><th class="n">Unidades corregidas</th></tr>${Object.entries(by).map(([d,b])=>`<tr><td>${d}</td><td class="n">${b.n}</td><td class="n">${b.u}</td></tr>`).join('')}</table></div>`:''}</div>`;
-let hl=L.filter(o=>o.done.length&&(!q||norm(o.oc).includes(q)||o.done.some(x=>norm(x.item+' '+x.desc).includes(q))));if(!hl.length)return h+'<div class="emp">Todavía no hay líneas en el historial.</div>';
-const G={};hl.forEach(o=>(G[o.lab]=G[o.lab]||[]).push(o));
-return h+Object.keys(G).sort().map(l=>`<details class="lab"><summary>${esc(l)}<span class="c">${G[l].length} OC</span></summary>${G[l].map(o=>`<details class="oc"><summary>${esc(o.oc)}<span class="pill ${o.pend.length?'p-proc':'p-ok'}">${o.pend.length?`Parcial · ${o.pend.length} pendientes`:'Consolidada'}</span></summary><div class="tw"><table><tr><th>Artículo</th><th>Descripción</th><th>UDM</th><th class="n">PO</th><th>Resultado</th><th>Fecha</th><th>Usuario</th></tr>${o.done.map(x=>{const s=x.s;return`<tr><td>${esc(x.item)}</td><td>${esc(x.desc)}</td><td>${esc(x.udm)}</td><td class="n">${s.po_qty}</td><td>${res(s)}</td><td>${fd(s.settled_at)}</td><td>${esc((s.settled_by||'').split('@')[0])}</td></tr>`}).join('')}</table></div></details>`).join('')}</details>`).join('')}
-$('out').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,oc=b.dataset.oc,item=b.dataset.item;const find=()=>LAST.find(o=>o.oc===oc);
-if(a==='fix'||a==='fact'){FORM={oc,item,kind:a};CLOSE=null;OPEN=oc;render()}
-else if(a==='close'){CLOSE=oc;FORM=null;OPEN=oc;render()}
+return h+Object.keys(G).sort().map(l=>`<div class="sec">${esc(l).toUpperCase()}<span>${G[l].length} OC</span></div>`+G[l].sort((a,b)=>(cat(b)==='dif')-(cat(a)==='dif')).map(o=>ocCard(o,q)).join('')).join('')}
+function ocCard(o,q){const c=cat(o),op=OPEN.has(o.oc)||!!q&&o.pend.some(x=>norm(x.item+' '+x.desc).includes(q)),pc=o.tot?Math.round(100*o.rec/o.tot):0;
+let b='';if(op){const rows=o.pend.slice().sort((a,b)=>(b.st==='dif')-(a.st==='dif'));b=`<div class="tw"><table><tr><th>#</th><th>ESTADO</th><th>ARTÍCULO</th><th>DESCRIPCIÓN</th><th>UDM</th><th class="n">PO</th><th class="n">ERP</th><th class="n">WMS</th><th></th></tr>${rows.map((x,i)=>row(x,i+1)).join('')}</table>${o.done.length?`<div class="mu" style="padding:8px 4px">${o.done.length} líneas de esta OC ya están en el historial.</div>`:''}${closeBar(o)}</div>`}
+return`<div class="oc"><div class="oh" data-a="tog" data-oc="${esc(o.oc)}"><span>${op?'▾':'▸'}</span><b class="mono">${esc(o.oc)}</b><span class="pill p-${PL[c][0]}">${PL[c][1]}</span><span class="prog"><i style="width:${pc}%"></i></span><span class="mu">${pc}% recibido</span><span class="r">${o.pend.length} pendientes de ${o.items.length} líneas</span></div>${b}</div>`}
+function row(x,i){const f=FORM&&FORM.oc===x.oc&&FORM.item===x.item,at=`data-oc="${esc(x.oc)}" data-item="${esc(x.item)}"`;let btn='';
+if(!f){if(x.st==='dif')btn=`<button class="btn s" data-a="fix" ${at}>Corregir</button>`;else if(x.par)btn=`<button class="btn s" data-a="fact" ${at}>Ajustar PO</button>`}
+let r=`<tr><td class="mu">${i}</td><td><span class="pill p-${x.st}">${esc(x.msg)}</span></td><td class="mono">${esc(x.item)}${x.cov?`<div class="mu" style="font-size:11px">${x.cov} ya facturados</div>`:''}</td><td>${esc(x.desc)}</td><td>${esc(x.udm)}</td><td class="n"><b>${x.po}</b></td><td class="n">${x.erp}</td><td class="n">${x.wms}</td><td>${btn}</td></tr>`;
+if(f&&FORM.kind==='fact')r+=`<tr class="fr"><td colspan="9"><b>Ajustar PO de ${x.po} a lo recibido (${x.erp})</b><br><input id="f_q" type="number" step="any" value="${x.erp}" style="width:100px" title="Nuevo PO = cantidad facturada"><label><input id="f_saldo" type="checkbox" checked> Dejar el saldo (${x.po-x.erp}) pendiente de ingreso</label><br><input id="f_ing" placeholder="N° de factura (opcional)"><input id="f_nota" placeholder="Nota (opcional)"><button class="btn t" data-a="savef" ${at}>Guardar</button><button class="btn" data-a="cancel">Cancelar</button></td></tr>`;
+else if(f){const d=x.erp-x.wms,side=d>0?'WMS':d<0?'ERP':'Ambos',aj=d?Math.abs(d):-(x.erp-x.po);r+=`<tr class="fr"><td colspan="9"><b>Corregir ${esc(x.item)}</b><br><input id="f_ing" placeholder="Número de ingreso"><select id="f_side">${['ERP','WMS','Ambos'].map(s=>`<option ${s===side?'selected':''}>${s}</option>`).join('')}</select><input id="f_aj" type="number" step="any" value="${aj}" style="width:100px" title="Unidades corregidas (negativo = se restó)"><input id="f_nota" placeholder="Nota (opcional)"><button class="btn t" data-a="save" ${at}>Guardar y sanear</button><button class="btn" data-a="cancel">Cancelar</button></td></tr>`}return r}
+function closeBar(o){const n=o.pend.filter(x=>!x.erp&&!x.wms).length;if(!n)return'';if(CLOSE===o.oc)return`<div style="padding:8px 4px"><b>Cerrar ${esc(o.oc)}</b>: ${n} líneas sin ingreso pasarán al historial como cerradas.<br><input id="c_nota" placeholder="Motivo (opcional)" style="width:260px;margin:4px 6px 0 0;padding:6px 10px;border:1px solid var(--ln);border-radius:10px"><button class="btn p" data-a="closeok" data-oc="${esc(o.oc)}">Confirmar cierre</button> <button class="btn" data-a="cancel">Cancelar</button></div>`;return`<div style="padding:8px 4px"><button class="btn" data-a="close" data-oc="${esc(o.oc)}">Cerrar OC (${n} sin ingreso)</button></div>`}
+function hist(L){const q=norm(Q),info={};L.forEach(o=>info[o.oc]=o);const cnt=t=>DB.set.filter(r=>r.status===t),sn=cnt('saneado'),fa=cnt('facturado'),ce=cnt('cerrada'),sm=(a,f)=>a.reduce((n,r)=>n+f(r),0);
+const sc=(l,n,sub,c)=>`<div class="stat" style="--c:${c};cursor:default"><small>${l}</small><b>${n}</b><div class="mu" style="font-size:12px">${sub}</div></div>`;
+let h=`<div class="stats">${sc('CUADRARON SOLAS',cnt('cuadra').length,'líneas','#14b8a6')}${sc('SANEADAS',sn.length,sm(sn,r=>Math.abs(+r.ajuste||0))+' unidades corregidas','#22d3ee')}${sc('PO AJUSTADO A FACTURADO',fa.length,sm(fa,r=>+r.po_qty-+r.fact_qty)+' unidades de saldo','#f0a30a')}${sc('CERRADAS SIN INGRESO',ce.length,sm(ce,r=>+r.po_qty)+' unidades','#9aa5c4')}</div>`;
+const rc=DB.set.filter(s=>s.status!=='cuadra').sort((a,b)=>b.settled_at.localeCompare(a.settled_at)).slice(0,8);
+if(rc.length)h+=`<div class="card" style="margin-bottom:12px"><b>Últimos movimientos</b><div class="tw" style="padding:6px 0 0"><table style="min-width:600px"><tr><th>FECHA</th><th>OC</th><th>ARTÍCULO</th><th>RESULTADO</th></tr>${rc.map(s=>`<tr><td>${fd(s.settled_at)}</td><td class="mono">${esc(s.oc)}</td><td class="mono">${esc(s.item)}</td><td>${res(s)}</td></tr>`).join('')}</table></div></div>`;
+const G={};DB.set.forEach(s=>(G[s.oc]=G[s.oc]||[]).push(s));let ocs=Object.keys(G).filter(oc=>(!PROV||(info[oc]&&info[oc].lab)===PROV)&&(!q||norm(oc).includes(q)||G[oc].some(s=>norm(s.item+' '+s.descr).includes(q))));
+if(!ocs.length)return h+'<div class="card emp">Todavía no hay líneas en el historial.</div>';const B={};ocs.forEach(oc=>{const l=(info[oc]&&info[oc].lab)||G[oc][0].lab||'Sin proveedor';(B[l]=B[l]||[]).push(oc)});
+return h+Object.keys(B).sort().map(l=>`<div class="sec">${esc(l).toUpperCase()}<span>${B[l].length} OC</span></div>`+B[l].map(oc=>{const o=info[oc],pe=o?o.pend.length:0,op=OPEN.has('h:'+oc);return`<div class="oc"><div class="oh" data-a="tog" data-oc="h:${esc(oc)}"><span>${op?'▾':'▸'}</span><b class="mono">${esc(oc)}</b><span class="pill ${pe?'p-par':'p-ok'}">${pe?`Parcial · ${pe} pendientes`:'Consolidada'}</span><span class="r">${G[oc].length} movimientos</span></div>${op?`<div class="tw"><table><tr><th>ARTÍCULO</th><th>DESCRIPCIÓN</th><th>UDM</th><th class="n">PO</th><th>RESULTADO</th><th>FECHA</th><th>USUARIO</th></tr>${G[oc].map(s=>`<tr><td class="mono">${esc(s.item)}</td><td>${esc(s.descr)}</td><td>${esc(s.udm)}</td><td class="n">${s.po_qty}</td><td>${res(s)}</td><td>${fd(s.settled_at)}</td><td>${esc((s.settled_by||'').split('@')[0])}</td></tr>`).join('')}</table></div>`:''}</div>`}).join('')).join('')}
+/* ---- acciones ---- */
+$('app').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,oc=b.dataset.oc,item=b.dataset.item;const find=()=>LAST.find(o=>o.oc===oc);
+if(a==='view'){view=b.dataset.v;render()}else if(a==='filt'){FILT=b.dataset.f;render()}
+else if(a==='tog'){OPEN.has(oc)?OPEN.delete(oc):OPEN.add(oc);render()}
+else if(a==='fix'||a==='fact'){FORM={oc,item,kind:a};CLOSE=null;OPEN.add(oc);render()}
+else if(a==='close'){CLOSE=oc;FORM=null;OPEN.add(oc);render()}
 else if(a==='cancel'){FORM=null;CLOSE=null;render()}
-else if(a==='save'){const ing=$('f_ing').value.trim();if(!ing){$('f_ing').focus();return}const x=LAST.find(o=>o.oc===oc).items.find(i=>i.item===item);b.disabled=true;
-if(await save(snap(x,'saneado',{side:$('f_side').value,ajuste:+$('f_aj').value||0,ingreso_no:ing,nota:$('f_nota').value.trim()}))){MSG.push(['o',`${oc} / ${item} saneado con ingreso ${ing}.`]);FORM=null;await refresh()}else render()}
-else if(a==='savef'){const x=find().items.find(i=>i.item===item),q=+$('f_q').value;if(q!==x.erp){MSG.push(['e',`La cantidad facturada (${q}) debe ser igual a lo ingresado (${x.erp}). Si no coincide, corrígelo primero.`]);render();return}b.disabled=true;
-if(await save(snap(x,'facturado',{fact_qty:q,ajuste:q-x.po,ingreso_no:$('f_ing').value.trim()||null,nota:$('f_nota').value.trim()||null}))){MSG.push(['o',`${oc} / ${item} ajustado a facturado (${q}) y pasó al historial.`]);FORM=null;await refresh()}else render()}
-else if(a==='closeok'){const xs=find().pend.filter(x=>!x.erp&&!x.wms),nota=$('c_nota').value.trim()||null;b.disabled=true;const rows=xs.map(x=>snap(x,'cerrada',{fact_qty:0,ajuste:-x.po,nota}));
-const{error}=await sb.from('settled').upsert(rows,{onConflict:'oc,item',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);render();return}MSG.push(['o',`${oc} cerrada: ${rows.length} líneas sin ingreso pasaron al historial.`]);CLOSE=null;await refresh()}});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render()});
-$('bd').onclick=()=>{onlyDif=!onlyDif;render()};$('bs').onclick=()=>{SHOWSIN=!SHOWSIN;render()};$('q').oninput=render;
+else if(a==='save'){const ing=$('f_ing').value.trim();if(!ing){$('f_ing').focus();return}const x=find().items.find(i=>i.item===item);b.disabled=true;
+if(await save(snap(x,'saneado',{side:$('f_side').value,ajuste:+$('f_aj').value||0,ingreso_no:ing,nota:$('f_nota').value.trim()||null}))){MSG.push(['o',`${oc} / ${item} saneado con ingreso ${ing}.`]);FORM=null;await refresh()}else render()}
+else if(a==='savef'){const x=find().items.find(i=>i.item===item),q=+$('f_q').value,saldo=$('f_saldo').checked;if(q!==x.erp){MSG.push(['e',`El nuevo PO (${q}) debe ser igual a lo ingresado (${x.erp}). Si no coincide, corrígelo primero.`]);render();return}b.disabled=true;
+if(await save(snap(x,'facturado',{fact_qty:q,qty:q,full:!saldo,ajuste:saldo?0:q-x.po,ingreso_no:$('f_ing').value.trim()||null,nota:$('f_nota').value.trim()||null}))){MSG.push(['o',`${oc} / ${item}: PO ajustado a ${q}${saldo?`, el saldo de ${x.po-q} sigue pendiente de ingreso`:''}.`]);FORM=null;await refresh()}else render()}
+else if(a==='closeok'){const xs=find().pend.filter(x=>!x.erp&&!x.wms),nota=$('c_nota').value.trim()||null;b.disabled=true;const rows=xs.map(x=>snap(x,'cerrada',{fact_qty:0,qty:0,ajuste:-x.po,nota}));
+const{error}=await sb.from('settled').upsert(rows,{onConflict:'oc,item,tramo',ignoreDuplicates:true});if(error){MSG.push(['e',error.message]);render();return}MSG.push(['o',`${oc} cerrada: ${rows.length} líneas sin ingreso pasaron al historial.`]);CLOSE=null;await refresh()}});
+$('app').addEventListener('change',e=>{const t=e.target;if(t.type==='file'){handleFiles(t.dataset.k,[...t.files]);t.value=''}else if(t.id==='prov'){PROV=t.value;render()}});
+$('app').addEventListener('input',e=>{if(e.target.id==='q'){Q=e.target.value;render()}});
+$('app').addEventListener('dragover',e=>{if(e.target.closest('.dz'))e.preventDefault()});
+$('app').addEventListener('drop',e=>{const d=e.target.closest('.dz');if(!d)return;e.preventDefault();handleFiles(d.dataset.k,[...e.dataTransfer.files])});
 boot();
 </script></body></html>
