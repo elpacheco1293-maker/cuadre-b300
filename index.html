@@ -53,7 +53,7 @@ let USER='',DB={po:[],erp:[],wms:[],set:[]},MSG=[],NEWC=0,CONS=new Set(),view='a
 function guess(h){const hs=h.map(norm),m={};FL.forEach(f=>{m[f]=-1;for(const p of PAT[f]){const i=hs.findIndex(x=>p.test(x));if(i>=0){m[f]=i;break}}});return m}
 async function all(t,o){let r=[],f=0;for(;;){const{data,error}=await sb.from(t).select('*').order(o[0]).order(o[1]).range(f,f+999);if(error)throw error;r.push(...data);if(data.length<1000)break;f+=1000}return r}
 /* ---- acceso ---- */
-$('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)$('lm').innerHTML='<div class="al e">Correo o contraseña incorrectos.</div>';else boot()};
+$('lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)$('lm').innerHTML='<div class="al e">'+esc(error.message)+'</div>';else boot()};
 $('lo').onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return;USER=session.user.email;$('login').hidden=true;$('app').hidden=false;drawUp();await refresh()}
 /* ---- carga de archivos ---- */
